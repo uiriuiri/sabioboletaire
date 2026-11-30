@@ -5,6 +5,7 @@ from pathlib import Path
 from calendar import isleap
 import argparse
 import textwrap
+import random
 
 # Directorio donde se encuentra el programa
 BASE_DIR = Path(__file__).resolve().parent
@@ -13,8 +14,8 @@ QUOTES_FILE = BASE_DIR / "quotes.txt"
 SABIO_FILE = BASE_DIR / "sabio.txt"
 
 
-def get_quote(current_date):
-    """Obtiene la frase correspondiente al día del año."""
+def get_quotes():
+    """Lee y valida las frases."""
 
     quotes = QUOTES_FILE.read_text(encoding="utf-8").splitlines()
 
@@ -26,6 +27,14 @@ def get_quote(current_date):
     if any(not quote.strip() for quote in quotes):
         raise ValueError("Hay líneas vacías en quotes.txt.")
 
+    return quotes
+
+
+def get_quote(current_date):
+    """Obtiene la frase correspondiente al día del año."""
+
+    quotes = get_quotes()
+
     day_number = current_date.timetuple().tm_yday
 
     # Ajustar los años bisiestos
@@ -34,7 +43,13 @@ def get_quote(current_date):
     elif isleap(current_date.year) and current_date.month > 2:
         day_number -= 1
 
-    return quotes[day_number - 1], day_number
+    return quotes[day_number - 1]
+
+
+def get_random_quote():
+    """Obtiene una frase aleatoria."""
+
+    return random.choice(get_quotes())
 
 
 def print_quote(quote):
@@ -66,15 +81,23 @@ def main():
         help="Consultar una fecha concreta (YYYY-MM-DD)."
     )
 
-    args = parser.parse_args()
-
-    current_date = (
-        date.fromisoformat(args.date)
-        if args.date
-        else date.today()
+    parser.add_argument(
+        "-r", "--random",
+        action="store_true",
+        help="Mostrar una frase aleatoria."
     )
 
-    quote, day_number = get_quote(current_date)
+    args = parser.parse_args()
+
+    if args.random:
+        quote = get_random_quote()
+    else:
+        current_date = (
+            date.fromisoformat(args.date)
+            if args.date
+            else date.today()
+        )
+        quote = get_quote(current_date)
 
     print()
     print_quote(quote)
@@ -83,6 +106,7 @@ def main():
     print(sabio.rstrip())
 
     print()
+
 
 if __name__ == "__main__":
     main()
