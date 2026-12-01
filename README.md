@@ -2,7 +2,7 @@
 
 **un sabio boletaire dijo una vez...**
 
-`sabioboletaire` es un pequeño programa escrito en Python que muestra una frase sabia, diferente cada día del año, acompañada de la ilustración ASCII del sabio boletaire.
+`sabioboletaire` es un programa escrito en Python que muestra una frase sabia, diferente cada día del año, acompañada de la ilustración ASCII del sabio boletaire.
 
 Una pequeña dosis diaria de sabiduría, surrealismo y otras formas de conocimiento dadaísta.
 
